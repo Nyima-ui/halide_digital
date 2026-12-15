@@ -15,8 +15,8 @@ import SmoothScroll from "./components/SmoothScroll.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {/* <SmoothScroll> */}
-    <App />
-    {/* </SmoothScroll> */}
+    <SmoothScroll>
+      <App />
+    </SmoothScroll>
   </StrictMode>,
 );

@@ -3,6 +3,7 @@ import Hero from "./components/hero/Hero";
 import About from "./components/about/About";
 import Work from "./components/work/Work";
 import Services from "./components/expertise/Services";
+import Process from "./components/process/Process";
 
 function App() {
   return (
@@ -11,7 +12,8 @@ function App() {
       <About />
       <Work />
       <Services />
-      <div style={{ height: "700px" }}></div>
+      <Process />
+      <div style={{ height: "400px", backgroundColor: "pink" }}></div>
     </>
   );
 }

@@ -8,6 +8,7 @@ const STAT_Y = 100;
 const STATS_DURATION = 1.828;
 const COUNT_DURATION = 1.008;
 
+// opacity, duration, easing
 const OPACITY_STEPS: [number, number, string][] = [
   [0.045, 0.00183, "0,0,1,1"],
   [0.06, 0.00189, "0,0,1,1"],

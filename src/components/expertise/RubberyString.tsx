@@ -48,7 +48,7 @@ const RubberyString = ({ opacity = 1 }: { opacity?: number }) => {
           gsap.to(state, {
             y: 0,
             duration: 2,
-            ease: "elastic.out(1.7, 0.2)",
+            ease: "elastic.out(1.7, 0.9)",
             overwrite: true,
             onUpdate: draw,
           });
