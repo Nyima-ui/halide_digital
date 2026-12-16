@@ -1,0 +1,166 @@
+/*
+  Breakpoints follow Tailwind defaults:
+  md = 48rem (768px), lg = 64rem (1024px)
+  Mobile-first: base styles are < md.
+*/
+
+.faq {
+  --faq-gutter: 20px;
+  --faq-shift: 16px; /* label/icon inset when the dark bar is showing */
+  --faq-ease: cubic-bezier(0.215, 0.61, 0.355, 1); /* ≈ power3.out */
+  --faq-border: rgb(22 22 21 / 0.2);
+
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 80px;
+  min-height: 80vh;
+  min-height: 80svh;
+  padding: 64px var(--faq-gutter);
+  background-color: var(--color-beige-200);
+  color: var(--color-text);
+}
+
+/* ---------- heading ---------- */
+
+.faq-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-h4); /* 38px */
+  line-height: 37px;
+}
+
+.faq-subtitle {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h5); /* 28px */
+  line-height: 32px;
+}
+
+/* ---------- list ---------- */
+
+.faq-list {
+  list-style: none;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--faq-border);
+}
+
+.faq-heading {
+  font: inherit;
+}
+
+.faq-button {
+  /* base reset is `all: unset`, so rebuild what the button needs */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-block: 24px;
+  overflow: hidden; /* clips the sliding background */
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq-button:focus-visible {
+  outline: 2px solid var(--color-ink-700);
+  outline-offset: -2px;
+}
+
+.faq-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg-dark);
+  transform: translateY(105%); /* GSAP takes over on mount; keep in sync with HIDDEN */
+  will-change: transform;
+  pointer-events: none;
+}
+
+.faq-label,
+.faq-icon {
+  position: relative; /* sit above the bg */
+  transition:
+    transform 0.6s var(--faq-ease),
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.faq-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 18px; /* mobile */
+  line-height: 32px;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* active = hovered or open */
+.faq-button.is-active .faq-label {
+  color: var(--color-beige-200);
+  transform: translateX(var(--faq-shift));
+}
+
+.faq-button.is-active .faq-icon {
+  color: var(--color-ink-700);
+  background-color: var(--color-beige-300);
+  transform: translateX(calc(var(--faq-shift) * -1));
+}
+
+/* ---------- answer ---------- */
+
+.faq-panel {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden; /* GSAP toggles via autoAlpha */
+}
+
+.faq-answer {
+  max-width: 60ch;
+  padding: 20px var(--faq-shift) 24px;
+  font-family: var(--font-body);
+  font-size: var(--fs-p); /* 16px */
+  line-height: 26px;
+}
+
+/* ---------- md and up ---------- */
+
+@media (min-width: 48rem) {
+  .faq-label {
+    font-size: var(--fs-h6); /* 21px */
+    font-weight: 400;
+  }
+}
+
+/* ---------- lg and up: two columns ---------- */
+
+@media (min-width: 64rem) {
+  .faq {
+    grid-template-columns: 1fr 2fr;
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .faq-head {
+    position: sticky;
+    top: 64px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-label,
+  .faq-icon {
+    transition: none;
+  }
+}

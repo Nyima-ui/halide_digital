@@ -75,6 +75,7 @@
     place-items: center;
     width: 36px;
     height: 36px;
+    background-color: #50504f;
 
     &:focus-visible {
       outline: 2px solid var(--color-beige-100);

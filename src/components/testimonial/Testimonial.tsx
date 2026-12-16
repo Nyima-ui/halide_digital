@@ -135,7 +135,6 @@ const Testimonial = () => {
         ease: "power3.out",
         yoyo: true,
         repeat: 1,
-        clearProps: "backgroundColor",
       },
       0,
     );

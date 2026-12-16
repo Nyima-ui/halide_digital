@@ -5,6 +5,7 @@ import Work from "./components/work/Work";
 import Services from "./components/expertise/Services";
 import Process from "./components/process/Process";
 import Testimonial from "./components/testimonial/Testimonial";
+import Faq from "./components/faq/Faq";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Services />
       <Process />
       <Testimonial />
+      <Faq />
       <div style={{ height: "400px", backgroundColor: "pink" }}></div>
     </>
   );
